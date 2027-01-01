@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "venom-onion-wisp",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-30",
+  "keep_vars": true,
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "IDLE_MINUTES": "15"
+  },
+  "containers": [
+    {
+      "class_name": "WispTor",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "base": {
+          "dockerfile": "./Dockerfile"
+        }
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "WISP_TOR",
+        "class_name": "WispTor"
+      }
+    ]
+  },
+  "exports": {
+    "WispTor": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  }
+}
